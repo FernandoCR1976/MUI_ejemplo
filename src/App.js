@@ -1,24 +1,56 @@
-import logo from './logo.svg';
-import './App.css';
+// import Formulario from './components/Formulario';
+// import { createTheme, ThemeProvider } from '@mui/material';
+
+import { useState } from 'react';
+import { Container, Button, Snackbar, Alert } from '@mui/material';
+import Header from './components/Header';
+import InfoCard from './components/InfoCard';
+import ConfirmDialog from './components/ConfirmDialog';
+
+// const theme = createTheme({
+//     palette: {
+//       primary:{
+//         main: '#1976d2'
+//       },
+//       secondary:{
+//         main: '#f50057'
+//       },
+//     },
+// });
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
+  
+  const handleConfirm = ()=>{
+    setDialogOpen(false);
+    setSnackbarOpen(false);
+  };
+  return(
+    <>
+    <Header/>
+    <Container>
+      <InfoCard/>
+      <Button variant='contained' color='secondary' onClick={()=> setDialogOpen(true)}>
+        Eliminar
+      </Button>
+      <ConfirmDialog
+        open={dialogOpen}
+        onClose={()=> setDialogOpen(false)}
+        onConfirm={handleConfirm}
+      />
+      <Snackbar
+        open={snackbarOpen}
+        autoHideDuration={3000}
+        onClose={()=> setSnackbarOpen(false)}
+      >
+        <Alert severity='success' onClose={()=> setSnackbarOpen(false)}>
+          Accion Confirmada
+        </Alert>
+
+      </Snackbar>
+    </Container>
+    </>
   );
 }
 
